@@ -1,0 +1,12 @@
+# Gizli anahtarlar repoya KONMAZ
+.env
+
+# Python / Jupyter geçici dosyaları
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.venv/
+
+# veri_hazirla.py için indirilen ham arşiv (büyük dosya)
+reviews.tar.gz

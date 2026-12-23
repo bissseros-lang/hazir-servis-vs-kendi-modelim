@@ -1,0 +1,52 @@
+{
+  "ayarlar": {
+    "EGITIM_BOYUTU": 2000,
+    "NGRAM_ARALIGI": [
+      1,
+      2
+    ],
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
+    "GRUP_BOYUTU": 10,
+    "GUVEN_ESIGI": 0.6
+  },
+  "lr": {
+    "dogruluk": 0.8,
+    "egitim_suresi_sn": 0.4511635999660939,
+    "tahmin_suresi_sn": 0.007379299961030483,
+    "karisiklik_matrisi_[[GN,YP],[YN,GP]]": [
+      [
+        21,
+        4
+      ],
+      [
+        6,
+        19
+      ]
+    ]
+  },
+  "gemini": {
+    "dogruluk": 0.92,
+    "toplam_sure_sn": 13.923925599898212,
+    "istek_sayisi": 5,
+    "girdi_token": 2395,
+    "cikti_token": 1256,
+    "maliyet_usd": 0.0038585,
+    "gecersiz_cevap": 0,
+    "karisiklik_matrisi_[[GN,YP],[YN,GP]]": [
+      [
+        22,
+        3
+      ],
+      [
+        1,
+        24
+      ]
+    ]
+  },
+  "hibrit": {
+    "dogruluk": 0.9,
+    "geminiye_giden": 20,
+    "tahmini_sure_sn": 5.5769495399203155,
+    "tahmini_maliyet_usd": 0.0015434
+  }
+}

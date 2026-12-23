@@ -1,0 +1,28 @@
+digraph G {
+  rankdir=TB; bgcolor="white";
+  node [shape=box, style="rounded,filled", fillcolor="#f5f5f5", color="#999999", fontname="DejaVu Sans", fontsize=11];
+  edge [color="#666666", fontname="DejaVu Sans", fontsize=10];
+  bas [label="Başla", shape=oval, fillcolor="#e7e7e7"];
+  veri [label="Veriyi yükle\ndata/egitim.csv (2000) + data/test_50.csv (50)"];
+  bas -> veri;
+  subgraph cluster_a { label="A) Kendi modelim"; color="#257de0"; fontname="DejaVu Sans";
+    a1 [label="Metni normalize et\n(Türkçe küçük harf)"];
+    a2 [label="TF-IDF ile vektöre çevir"];
+    a3 [label="Logistic Regression eğit"];
+    a4 [label="50 test yorumunu tahmin et\nsüre + güven (olasılık) ölç"];
+    a1 -> a2 -> a3 -> a4; }
+  subgraph cluster_b { label="B) Hazır servis (Gemini)"; color="#f47230"; fontname="DejaVu Sans";
+    b0 [label="Önbellek var ve\nayarlar aynı mı?", shape=diamond, fillcolor="#fff4ec"];
+    b1 [label="Yorumları 10'arlı gruplara böl\nprompt oluştur"];
+    b2 [label="Gemini API'ye istek gönder\nsüre + token ölç (429 ise bekle, tekrar dene)"];
+    b3 [label="Yanıtları outputs/gemini_yanitlari.json\ndosyasına kaydet"];
+    b4 [label="JSON yanıtı çöz → olumlu / olumsuz"];
+    b0 -> b1 [label="Hayır"]; b1 -> b2 -> b3 -> b4; b0 -> b4 [label="Evet"]; }
+  veri -> a1; veri -> b0;
+  h [label="Bonus: Hibrit\nLR güveni < eşik ise Gemini cevabını kullan"];
+  a4 -> h; b4 -> h;
+  m [label="Doğruluk, süre, maliyet hesapla\n(maliyet = token × fiyat)"];
+  h -> m;
+  o [label="outputs/: tablo (CSV/MD), tahminler, hata örnekleri,\ngrafik.png, ozet.json"];
+  m -> o; son [label="Bitir", shape=oval, fillcolor="#e7e7e7"]; o -> son;
+}

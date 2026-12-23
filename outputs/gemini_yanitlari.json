@@ -1,0 +1,97 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "grup_boyutu": 10,
+  "tarih": "2026-12-23 10:28",
+  "istekler": [
+    {
+      "sure_sn": 1.6710898999590427,
+      "girdi_token": 462,
+      "cikti_token": 244,
+      "ham_yanit": "[\n  {\n    \"id\": 1,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 2,\n    \"etiket\": \"olumsuz\"\n  },\n  {\n    \"id\": 3,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 4,\n    \"etiket\": \"olumsuz\"\n  },\n  {\n    \"id\": 5,\n    \"etiket\": \"olumsuz\"\n  },\n  {\n    \"id\": 6,\n    \"etiket\": \"olumsuz\"\n  },\n  {\n    \"id\": 7,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 8,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 9,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 10,\n    \"etiket\": \"olumlu\"\n  }\n]",
+      "idler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "sure_sn": 3.0217778000514954,
+      "girdi_token": 518,
+      "cikti_token": 253,
+      "ham_yanit": "[\n  {\n    \"id\": 11,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 12,\n    \"etiket\": \"olumsuz\"\n  },\n  {\n    \"id\": 13,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 14,\n    \"etiket\": \"olumsuz\"\n  },\n  {\n    \"id\": 15,\n    \"etiket\": \"olumsuz\"\n  },\n  {\n    \"id\": 16,\n    \"etiket\": \"olumsuz\"\n  },\n  {\n    \"id\": 17,\n    \"etiket\": \"olumsuz\"\n  },\n  {\n    \"id\": 18,\n    \"etiket\": \"olumsuz\"\n  },\n  {\n    \"id\": 19,\n    \"etiket\": \"olumsuz\"\n  },\n  {\n    \"id\": 20,\n    \"etiket\": \"olumsuz\"\n  }\n]",
+      "idler": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "sure_sn": 4.134549899958074,
+      "girdi_token": 546,
+      "cikti_token": 253,
+      "ham_yanit": "[\n  {\n    \"id\": 21,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 22,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 23,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 24,\n    \"etiket\": \"olumsuz\"\n  },\n  {\n    \"id\": 25,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 26,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 27,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 28,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 29,\n    \"etiket\": \"olumsuz\"\n  },\n  {\n    \"id\": 30,\n    \"etiket\": \"olumlu\"\n  }\n]",
+      "idler": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ]
+    },
+    {
+      "sure_sn": 1.2173505999380723,
+      "girdi_token": 457,
+      "cikti_token": 253,
+      "ham_yanit": "[\n  {\n    \"id\": 31,\n    \"etiket\": \"olumsuz\"\n  },\n  {\n    \"id\": 32,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 33,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 34,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 35,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 36,\n    \"etiket\": \"olumsuz\"\n  },\n  {\n    \"id\": 37,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 38,\n    \"etiket\": \"olumsuz\"\n  },\n  {\n    \"id\": 39,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 40,\n    \"etiket\": \"olumlu\"\n  }\n]",
+      "idler": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ]
+    },
+    {
+      "sure_sn": 3.879157399991527,
+      "girdi_token": 412,
+      "cikti_token": 253,
+      "ham_yanit": "[\n  {\n    \"id\": 41,\n    \"etiket\": \"olumsuz\"\n  },\n  {\n    \"id\": 42,\n    \"etiket\": \"olumsuz\"\n  },\n  {\n    \"id\": 43,\n    \"etiket\": \"olumsuz\"\n  },\n  {\n    \"id\": 44,\n    \"etiket\": \"olumsuz\"\n  },\n  {\n    \"id\": 45,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 46,\n    \"etiket\": \"olumsuz\"\n  },\n  {\n    \"id\": 47,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 48,\n    \"etiket\": \"olumlu\"\n  },\n  {\n    \"id\": 49,\n    \"etiket\": \"olumsuz\"\n  },\n  {\n    \"id\": 50,\n    \"etiket\": \"olumlu\"\n  }\n]",
+      "idler": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ]
+    }
+  ]
+}
