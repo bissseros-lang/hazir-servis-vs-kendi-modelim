@@ -1,21 +1,17 @@
-# NOTLAR — Ne denedim, ne yanlış gitti, nasıl düzelttim
+# NOTLAR: Ne denedim, ne yanlış gitti, nasıl düzelttim
 
-> Bu dosyayı proje boyunca **kendiniz** doldurun (en az 5 cümle). Her deneme/sorundan sonra tarihli kısa bir not ekleyin.
-> Aşağıdaki sorular sadece yol göstermek için; yaşamadığınız şeyi yazmayın, gerçekte ne olduysa onu yazın.
-> (Bu alıntı bloğunu teslimden önce silin.)
+Projeyi hazırlarken yapay zekâ aracından yardım aldım. Aşağıdakiler kodu kendi bilgisayarımda çalıştırırken yaşadıklarım.
 
-## Tarih: ..../12/2026
+## 23 Aralık 2026
 
-- **Ne denedim?**
-- **Ne yanlış gitti?** (hata mesajı, beklenmedik sonuç...)
-- **Nasıl düzelttim?**
+**1. Terminal yanlış klasördeydi.** `pip install -r requirements.txt` komutu "No such file or directory" hatası verdi. PowerShell kullanıcı klasörümde açılmıştı, proje dosyaları ise başka yerdeydi. İlk denemede İndirilenler klasörüne geçtim ama yine olmadı, çünkü orada `proje.py` dosyasının tek başına duran bir kopyası vardı. Zip'ten çıkan asıl proje klasörüne geçince sorun çözüldü.
 
-<!-- Yol gösterici sorular:
-- Kurulumda / API anahtarını tanıtırken sorun yaşadınız mı? (.env okunmadı mı, Colab Secrets?)
-- Gemini 429 (kota) hatası verdi mi? Grup boyutunu neden 10 seçtiniz, 1 olsa ne olurdu?
-- Gemini cevabı hiç JSON dışında / eksik geldi mi? "geçersiz" sayılan tahmin oldu mu?
-- EGITIM_BOYUTU'nu değiştirince doğruluk nasıl değişti? Beklediğiniz gibi mi?
-- NGRAM_ARALIGI (1,1) ile (1,2) arasında fark gördünüz mü?
-- Hata örneklerinde etiketi yanlış görünen yorum buldunuz mu?
-- GUVEN_ESIGI'ni değiştirince hibritte kaç yorum Gemini'ye gitti?
--->
+**2. Kütüphaneler kurulu değildi.** `python proje.py` komutu "No module named 'matplotlib'" hatası verdi. Doğru klasörde `requirements.txt` ile kurulum yapınca düzeldi.
+
+**3. Önce anahtarsız çalıştırdım.** Yalnızca kendi modelim çalıştı ve %80 doğruluk verdi. Kod, Gemini anahtarı bulamadığını söyleyip o kısmı atladı. Böylece kurulumun doğru olduğunu gördüm.
+
+**4. Gemini modeli 404 hatası verdi.** Kodda `gemini-2.5-flash-lite` yazıyordu. Hata mesajı bu modelin yeni kullanıcılara kapalı olduğunu söylüyordu ve `gemini-3.5-flash-lite` modelini öneriyordu. Model adını değiştirdim. Maliyet yanlış çıkmasın diye fiyatı da güncelledim (1 milyon token için girdi 0,30 $, çıktı 2,50 $). Bu hata, hazır servis kullanınca kodun servis sağlayıcının kararlarına bağlı kaldığını gösterdi.
+
+**5. Sonuçlar.** Gemini %92, kendi modelim %80, hibrit %90 doğruluk verdi. Gemini'nin 5 isteği aynı sayıda yorum içerdiği hâlde 1,22 ile 4,13 saniye arasında sürdü. Yani gecikme sabit değil.
+
+**6. Anahtarı repoya koymamak.** API anahtarım `.env` dosyasında. Yüklemeden önce `git ls-files` ile listeye baktım, `.env` listede yoktu.
