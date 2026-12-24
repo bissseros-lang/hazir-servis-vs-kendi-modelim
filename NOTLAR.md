@@ -15,3 +15,21 @@ Projeyi hazırlarken yapay zekâ aracından yardım aldım. Aşağıdakiler kodu
 **5. Sonuçlar.** Gemini %92, kendi modelim %80, hibrit %90 doğruluk verdi. Gemini'nin 5 isteği aynı sayıda yorum içerdiği hâlde 1,22 ile 4,13 saniye arasında sürdü. Yani gecikme sabit değil.
 
 **6. Anahtarı repoya koymamak.** API anahtarım `.env` dosyasında. Yüklemeden önce `git ls-files` ile listeye baktım, `.env` listede yoktu.
+
+## 24 Aralık 2026
+
+**7. Daha az eğitim verisiyle denedim.** `EGITIM_BOYUTU` değerini 2000'den 200'e düşürüp kodu tekrar çalıştırdım.
+
+| | 2000 eğitim yorumu | 200 eğitim yorumu |
+|---|---|---|
+| Kendi modelimin doğruluğu | %80 | %78 |
+| Gemini'nin doğruluğu | %92 | %92 |
+| Hibritte Gemini'ye giden yorum | 20 | 40 |
+| Hibritin doğruluğu | %90 | %92 |
+| Hibritin 1 milyon yorum maliyeti (tahmini) | 30,87 $ | 61,74 $ |
+
+- Kendi modelimin doğruluğu yalnızca bir yorum düştü. Test 50 yorum olduğu için bu fark tek başına bir şey kanıtlamaz.
+- Asıl değişiklik güvende oldu. Az veriyle eğitilen model daha kararsız kaldı ve Gemini'ye giden yorum sayısı iki katına çıktı. Hibritin maliyeti de iki katına çıktı.
+- Gemini'nin sonucu değişmedi, çünkü Gemini benim eğitim verimi kullanmıyor. Cevapları da önbellekten okundu.
+
+Denemeden sonra değeri 2000'e geri aldım. README, rapor ve `outputs/` klasöründeki sonuçlar 2000 yorumla alınan sonuçlardır.
