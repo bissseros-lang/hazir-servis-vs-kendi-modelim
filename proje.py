@@ -84,16 +84,20 @@ def normalize(metin):
 print("\n[A] TF-IDF + Logistic Regression eğitiliyor...")
 t0 = time.perf_counter()
 vektorlestirici = TfidfVectorizer(preprocessor=normalize, ngram_range=NGRAM_ARALIGI)
+# fit_transform: kelime listesini ve kelime puanlarını eğitim yorumlarından ÖĞRENİR, sonra sayıya çevirir.
 X_egitim = vektorlestirici.fit_transform(egitim["metin"])  # metinleri sayısal vektöre çevir
 model = LogisticRegression(max_iter=1000)
 model.fit(X_egitim, egitim["etiket"])                       # modeli eğit
 egitim_suresi = time.perf_counter() - t0
 
 t0 = time.perf_counter()
+# Burada sadece transform var: testten hiçbir şey öğrenilmez.
+# Öğrenseydi sınavdan önce soruları görmüş gibi olurdu ve doğruluk olduğundan yüksek çıkabilirdi.
 X_test = vektorlestirici.transform(test["metin"])  # test metinlerini AYNI sözlükle vektöre çevir
 lr_tahmin = model.predict(X_test)
 lr_olasilik = model.predict_proba(X_test)           # her satır: [P(olumsuz), P(olumlu)]
 lr_sure = time.perf_counter() - t0
+# İki olasılığın toplamı 1'dir ve model büyük olanı seçer. Bu yüzden güven 0.5'in altına düşmez.
 lr_guven = lr_olasilik.max(axis=1)                  # modelin seçtiği sınıfa verdiği olasılık
 
 lr_dogruluk = accuracy_score(y_gercek, lr_tahmin)
@@ -213,6 +217,7 @@ if gemini_var:
     cikti_token = sum(i["cikti_token"] for i in gemini_kayit["istekler"])
     istek_sayisi = len(gemini_kayit["istekler"])
 
+    # Ücretsiz anahtarla 0 $ ödedim. Bu hesap, aynı işin ücretli kademede ne tutacağının tahminidir.
     fiyat = FIYATLAR.get(GEMINI_MODEL)
     if fiyat:
         gemini_maliyet = girdi_token / 1e6 * fiyat[0] + cikti_token / 1e6 * fiyat[1]
@@ -228,6 +233,8 @@ if gemini_var:
 # =====================================================================
 if gemini_var:
     emin_degil = lr_guven < GUVEN_ESIGI
+    # Emin değilse Gemini'nin cevabını, eminse kendi modelimin cevabını al.
+    # Eşik 0.5 olursa hiç yorum Gemini'ye gitmez, 1.0 olursa hepsi gider.
     hibrit_tahmin = np.where(emin_degil, gemini_tahmin, lr_tahmin)
     hibrit_dogruluk = accuracy_score(y_gercek, hibrit_tahmin)
     gonderilen = int(emin_degil.sum())
